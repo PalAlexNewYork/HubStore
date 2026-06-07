@@ -1,0 +1,39 @@
+version: "3.8"
+
+services:
+  # 1. Контейнер базы данных PostgreSQL
+  hs-db:
+    image: postgres:15-alpine
+    container_name: hs_postgres_db
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: secret_password_123
+      POSTGRES_DB: hubstore_db
+    ports:
+      - "5433:5432" # Внешний порт 5433, чтобы не было конфликтов
+
+  # 2. Контейнер бэкенда на ASP.NET Core (.NET 9)
+  hs-backend:
+    image: hs-backend
+    container_name: hs_backend_api
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+    ports:
+      - "5000:8080" # Бэкенд будет доступен на порту 5000
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+    depends_on:
+      - hs-db
+
+  # 3. Контейнер фронтенда на React (Vite)
+  hs-frontend:
+    image: hs-frontend
+    container_name: hs_frontend_app
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000" # Фронтенд будет доступен на порту 3000
+    depends_on:
+      - hs-backend

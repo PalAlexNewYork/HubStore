@@ -1,0 +1,29 @@
+import "./css/Header.css";
+
+export default function Header({ user, onLogout, onOpenAuth }) {
+  return (
+    <header className="header">
+      <div className="logo">HubStore</div>
+      <div className="search-bar">
+        <input type="text" placeholder="Я ищу..." />
+        <button>Найти</button>
+      </div>
+      <div className="auth-zone">
+        {user ? (
+          <div className="user-info">
+            <span>
+              👤 {user.fullName} <b className="role-badge">[{user.role}]</b>
+            </span>
+            <button className="logout-btn" onClick={onLogout}>
+              Выйти
+            </button>
+          </div>
+        ) : (
+          <button className="login-btn-header" onClick={onOpenAuth}>
+            Войти
+          </button>
+        )}
+      </div>
+    </header>
+  );
+}

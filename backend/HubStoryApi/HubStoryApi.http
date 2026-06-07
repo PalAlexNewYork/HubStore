@@ -1,0 +1,22 @@
+@HubStoryApi_HostAddress = https://localhost:7124
+
+### 1. пецхярпюжхъ мнбнцн онкэгнбюрекъ
+POST {{HubStoryApi_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "admin@hubstory.com",
+  "password": "SuperPassword2026",
+  "fullName": "юКЕЙЯЕИ юДЛХМ"
+}
+
+###
+
+### 2. бунд б яхярелс (кнцхм)
+POST {{HubStoryApi_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@hubstory.com",
+  "password": "SuperPassword2026"
+}

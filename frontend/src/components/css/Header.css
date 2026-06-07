@@ -1,0 +1,136 @@
+/* ==========================================================================
+   СТИЛИ ДЛЯ ШАПКИ САЙТА (HEADER)
+   ========================================================================== */
+
+/* Основной контейнер шапки */
+.header {
+  background-color: #4a148c; /* Фирменный глубокий фиолетовый цвет */
+  color: #ffffff;
+  display: flex;
+  justify-content: space-between; /* Логотип слева, поиск по центру, кнопка справа */
+  align-items: center;
+  padding: 15px 30px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Блок логотипа */
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+}
+
+/* Блок поиска по центру */
+.search-bar {
+  display: flex;
+  flex: 1;
+  max-width: 600px; /* Ограничиваем ширину строки поиска */
+  margin: 0 20px; /* Отступы от краев */
+}
+
+/* Поле ввода поиска */
+.search-bar input {
+  width: 100%;
+  padding: 10px 15px;
+  border: 1px solid transparent;
+  border-radius: 4px 0 0 4px; /* Скругляем углы только слева */
+  font-size: 15px;
+  outline: none;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #333333;
+  transition: background-color 0.2s;
+}
+
+.search-bar input:focus {
+  background-color: #ffffff;
+}
+
+/* Кнопка "Найти" */
+.search-bar button {
+  background-color: #ff9800; /* Контрастная оранжевая кнопка */
+  color: #ffffff;
+  border: none;
+  padding: 0 20px;
+  border-radius: 0 4px 4px 0; /* Скругляем углы только справа */
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.search-bar button:hover {
+  background-color: #e65100;
+}
+
+/* Блок авторизации справа */
+.auth-zone {
+  display: flex;
+  align-items: center;
+}
+
+/* Информация о вошедшем пользователе */
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 15px;
+}
+
+/* Бейдж роли пользователя (например, [Admin]) */
+.role-badge {
+  color: #ffcc00; /* Золотистый цвет для роли */
+  font-weight: bold;
+}
+
+/* Кнопка "Войти" в шапке */
+.login-btn-header {
+  background-color: transparent;
+  color: #ffffff;
+  border: 1px solid #ffffff;
+  padding: 8px 20px;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.login-btn-header:hover {
+  background-color: #ffffff;
+  color: #4a148c; /* При наведении текст становится фиолетовым */
+}
+
+/* Кнопка "Выйти" */
+.logout-btn {
+  background-color: transparent;
+  color: #ff5252; /* Красный оттенок для кнопки выхода */
+  border: 1px solid #ff5252;
+  padding: 6px 15px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.logout-btn:hover {
+  background-color: #ff5252;
+  color: #ffffff;
+}
+
+/* Адаптивность для мобильных экранов */
+@media (max-width: 600px) {
+  .header {
+    flex-direction: column; /* Элементы встают в столбик */
+    gap: 15px;
+    padding: 15px;
+  }
+
+  .search-bar {
+    width: 100%;
+    margin: 0;
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "Categories": [],
+  "Products": [],
+  "Users": [
+    {
+      "Id": 1,
+      "Email": "admin@hubstory.com",
+      "PasswordHash": "$2a$11$WuxoTq7dAPqu9x2Yz2qSsO.IO6UhlbJs0lpxb8RfV.bOgPyjtnPoK",
+      "FullName": "\u0410\u043B\u0435\u043A\u0441\u0435\u0439 \u0410\u0434\u043C\u0438\u043D",
+      "Role": "Admin",
+      "AvatarUrl": "default-avatar.png",
+      "Reviews": []
+    },
+    {
+      "Id": 2,
+      "Email": "admin1@hubstory111.com",
+      "PasswordHash": "$2a$11$J4R93XwqmOeivCdFlr9oeeYEnFGBUkNt0meyBx.3h/B7UhSkN4zpW",
+      "FullName": "Andrey Admin2",
+      "Role": "Customer",
+      "AvatarUrl": "default-avatar.png",
+      "Reviews": []
+    },
+    {
+      "Id": 3,
+      "Email": "user@example.com",
+      "PasswordHash": "$2a$11$aqhz2tVp1KzXobVS5IxbteQFUDLamtMIIoyZSCJAPpa1.M79AN75C",
+      "FullName": "User",
+      "Role": "Customer",
+      "AvatarUrl": "default-avatar.png",
+      "Reviews": []
+    }
+  ]
+}
