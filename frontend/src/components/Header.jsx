@@ -1,9 +1,24 @@
 import "./css/Header.css";
+import CategoryCatalog from "./CategoryCatalog";
 
-export default function Header({ user, onLogout, onOpenAuth }) {
+export default function Header({
+  user,
+  onLogout,
+  onOpenAuth,
+  categories,
+  selectedSub,
+  onSelectSub,
+}) {
   return (
     <header className="header">
       <div className="logo">HubStore</div>
+
+      <CategoryCatalog
+        categories={categories}
+        selectedSub={selectedSub}
+        onSelectSub={onSelectSub}
+      />
+
       <div className="search-bar">
         <input type="text" placeholder="Я ищу..." />
         <button>Найти</button>

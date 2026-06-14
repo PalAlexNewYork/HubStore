@@ -1,84 +1,126 @@
 import { useState } from "react";
+import CategoryManager from "./CategoryManager"; // Проверьте правильность пути к файлу
+import "../css/AdminPanel.css";
 
 export default function AdminPanel({ categories, token, onProductAdded }) {
-  const [name, setName] = useState("");
-  const [desc, setDesc] = useState("");
-  const [subCat, setSubCat] = useState("");
-  const [price, setPrice] = useState("");
+  const [currentTab, setCurrentTab] = useState("dashboard");
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    const body = {
-      name,
-      description: desc,
-      subCategoryId: parseInt(subCat),
-      oldPrice: parseFloat(price),
-      discountPercent: 0,
-      pathImg: "images/default.jpg",
-    };
+  // 1. Количество главных категорий
+  const mainCategoriesCount = categories?.length || 0;
+  // 2. Количество подкатегорий
+  const subCategoriesCount =
+    categories?.reduce((sum, category) => {
+      return sum + (category.subCategories?.length || 0);
+    }, 0) || 0;
 
-    fetch("https://localhost:7124/api/products", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-      body: JSON.stringify(body),
-    })
-      .then((res) => {
-        if (!res.ok) throw new Error("Ошибка добавления");
-        alert("Товар добавлен!");
-        onProductAdded();
-        setName("");
-        setDesc("");
-        setPrice("");
-      })
-      .catch((err) => alert(err.message));
-  };
+  const adminLinks = [
+    {
+      id: 1,
+      title: "Товары",
+      slug: "products", // Добавили slug для переключения вкладки
+      desc: "Управление каталогом и остатками",
+      count: "124 шт",
+      icon: "📦",
+      badgeClass: "badge-blue",
+    },
+    {
+      id: 2,
+      title: "Категории",
+      slug: "categories", // Добавили slug
+      desc: "Редактирование категорий меню",
+      count: `${mainCategoriesCount + subCategoriesCount || 0} групп`,
+      icon: "📁",
+      badgeClass: "badge-purple",
+    },
+    {
+      id: 3,
+      title: "Заказы",
+      slug: "orders",
+      desc: "Просмотр и обработка покупок",
+      count: "+8 новых",
+      icon: "🛒",
+      badgeClass: "badge-orange",
+    },
+    {
+      id: 4,
+      title: "Пользователи",
+      slug: "users",
+      desc: "Управление правами доступа",
+      count: "450 польз.",
+      icon: "👥",
+      badgeClass: "badge-green",
+    },
+  ];
 
   return (
-    <div className="admin-panel">
-      <h3>Панель администратора: Добавление товара</h3>
-      <form onSubmit={handleSubmit} className="admin-form">
-        <input
-          type="text"
-          placeholder="Название"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          required
+    <div className="admin-container">
+      <div className="admin-header">
+        <div className="admin-header-left">
+          {currentTab !== "dashboard" ? (
+            <button
+              onClick={() => setCurrentTab("dashboard")}
+              className="admin-back-btn"
+            >
+              ← Назад
+            </button>
+          ) : (
+            <span className="admin-icon-shield" style={{ marginRight: "12px" }}>
+              🛡️
+            </span>
+          )}
+          <div>
+            <h3 className="admin-title">Панель администратора</h3>
+            <p className="admin-subtitle">
+              {currentTab === "dashboard"
+                ? "Управление магазином HubStore"
+                : `Раздел: ${currentTab}`}
+            </p>
+          </div>
+        </div>
+        <span className="admin-status-badge">Режим редактирования</span>
+      </div>
+      {/* 1. Главный дашборд */}
+      {currentTab === "dashboard" && (
+        <div className="admin-grid">
+          {adminLinks.map((link) => (
+            <div
+              key={link.id}
+              className="admin-card"
+              onClick={() => setCurrentTab(link.slug)} // Теперь клик сработает благодаря link.slug
+            >
+              <div className="card-header">
+                <span className="card-icon">{link.icon}</span>
+                <span className={`card-badge ${link.badgeClass}`}>
+                  {link.count}
+                </span>
+              </div>
+              <h4 className="card-title">{link.title}</h4>
+              <p className="card-desc">{link.desc}</p>
+              <div className="card-footer">
+                <span>Управление</span>
+                <span className="card-arrow">→</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* 2. Менеджер категорий */}
+      {currentTab === "categories" && (
+        <CategoryManager
+          //categories={categories}
+          onBack={() => setCurrentTab("dashboard")}
         />
-        <input
-          type="text"
-          placeholder="Описание"
-          value={desc}
-          onChange={(e) => setDesc(e.target.value)}
-          required
-        />
-        <input
-          type="number"
-          placeholder="Цена"
-          value={price}
-          onChange={(e) => setPrice(e.target.value)}
-          required
-        />
-        <select
-          value={subCat}
-          onChange={(e) => setSubCat(e.target.value)}
-          required
-        >
-          <option value="">Выберите подкатегорию...</option>
-          {categories
-            .flatMap((c) => c.subCategories || [])
-            .map((sub) => (
-              <option key={sub.id} value={sub.id}>
-                {sub.name}
-              </option>
-            ))}
-        </select>
-        <button type="submit" className="admin-submit-btn">
-          ➕ Добавить
-        </button>
-      </form>
+      )}
+
+      {/* 3. Заглушка для остальных вкладок */}
+      {currentTab !== "dashboard" && currentTab !== "categories" && (
+        <div class="admin-back-btn">
+          <p style={{ color: "#6b7280", fontWeight: "500" }}>
+            Этот контейнер управления находится в разработке.
+          </p>
+        </div>
+      )}
     </div>
   );
 }

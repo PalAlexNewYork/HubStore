@@ -11,6 +11,7 @@ public class AppDbContext : DbContext
     public DbSet<User> Users { get; set; } = null!;
     public DbSet<Product> Products { get; set; } = null!;
     public DbSet<Category> Categories { get; set; } = null!;
+    public DbSet<SubCategory> SubCategories { get; set; } 
     public DbSet<ProductImage> ProductImages { get; set; } = null!; // Добавленная таблица картинок
     public DbSet<Review> Reviews { get; set; } = null!;
 

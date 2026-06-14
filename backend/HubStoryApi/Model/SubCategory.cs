@@ -13,15 +13,6 @@ public class SubCategory
     [Required(ErrorMessage = "Название подкатегории обязательно.")]
     [StringLength(100, ErrorMessage = "Название не может быть длиннее 100 символов.")]
     public string Name { get; set; } = string.Empty;
-
-    // Ссылка на ID главной (родительской) категории
-    [Required]
-    public int CategoryId { get; set; }
-
-    // Навигационное свойство для связи с главной категорией
-    [ForeignKey("CategoryId")]
-    public Category? Category { get; set; }
-
-    // Навигационное свойство для товаров: в одной подкатегории может быть много товаров
-    public List<Product> Products { get; set; } = new();
+    public List<Category> Categories { get; set; } = new();
+     public List<Product> Products { get; set; } = new();
 }

@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using HubStoryApi.Model;
+using Microsoft.AspNetCore.Mvc;
 
 namespace HubStoryApi.Controllers;
 
@@ -6,6 +7,13 @@ namespace HubStoryApi.Controllers;
 [Route("api/[controller]")]
 public class ProductsController : ControllerBase
 {
+    private readonly AppDbContext _context;
+
+    public ProductsController(AppDbContext c)
+    {
+        _context = c;
+    }
+
     [HttpGet]
     public IActionResult GetProducts()
     {

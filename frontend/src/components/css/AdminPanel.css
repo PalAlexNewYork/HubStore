@@ -1,0 +1,199 @@
+.admin-container {
+  width: 100% !important;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0;
+  box-sizing: border-box;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  display: block !important;
+  align-self: stretch !important;
+}
+
+.admin-header {
+  display: flex !important;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.admin-header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.admin-icon-shield {
+  font-size: 32px;
+}
+
+.admin-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1f2937;
+  margin: 0 0 4px 0;
+}
+
+.admin-subtitle {
+  font-size: 14px;
+  color: #6b7280;
+  margin: 0;
+}
+
+/* Кнопка «Назад» в шапке панели */
+.admin-back-btn {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  border: none;
+  background-color: #f3e8ff;
+  color: #6b21a8;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 20px;
+  margin-right: 12px;
+  transition: all 0.2s ease;
+}
+
+/* Красивый эффект при наведении */
+.admin-back-btn:hover {
+  background-color: #e9d5ff; /* Чуть темнеет фиолетовый */
+  transform: translateX(
+    -2px
+  ); /* Слегка сдвигается влево, намекая на шаг назад */
+}
+
+.admin-status-badge {
+  background-color: #f3e8ff;
+  color: #6b21a8;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 16px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.admin-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)) !important;
+  gap: 24px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* Карточка */
+.admin-card {
+  display: flex !important;
+  flex-direction: column !important;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 20px;
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+  box-sizing: border-box;
+  align-items: stretch;
+}
+
+.admin-card:hover {
+  transform: translateY(-5px);
+  border-color: #a78bfa;
+  box-shadow:
+    0 12px 25px -5px rgba(139, 92, 246, 0.1),
+    0 8px 10px -6px rgba(139, 92, 246, 0.1);
+}
+
+.card-header {
+  display: flex !important;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.card-icon {
+  font-size: 28px;
+  padding: 10px;
+  background-color: #f9fafb;
+  border-radius: 12px;
+  transition: background-color 0.3s;
+}
+
+.admin-card:hover .card-icon {
+  background-color: #f3e8ff;
+}
+
+.card-badge {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 8px;
+}
+
+.badge-blue {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+.badge-purple {
+  background: #f3e8ff;
+  color: #6b21a8;
+}
+.badge-orange {
+  background: #fff7ed;
+  color: #c2410c;
+}
+.badge-green {
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.card-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 8px 0;
+}
+
+.card-desc {
+  font-size: 14px;
+  color: #4b5563;
+  line-height: 1.5;
+  margin: 0 0 20px 0;
+  flex-grow: 1;
+}
+
+.card-footer {
+  display: flex !important;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: #6b21a8 !important;
+  opacity: 1 !important;
+  transition: opacity 0.3s;
+  margin-top: auto;
+}
+
+.card-arrow {
+  transition: transform 0.3s;
+}
+
+.admin-card .card-footer span {
+  color: #6b21a8 !important;
+}
+
+.admin-card:hover .card-footer span {
+  color: #4c1d95 !important;
+}
+
+.admin-card:hover .card-footer {
+  opacity: 1;
+}
+
+.admin-card:hover .card-arrow {
+  transform: translateX(4px);
+}

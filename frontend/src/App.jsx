@@ -1,11 +1,12 @@
 import { useState, useEffect, useCallback } from "react";
-import { productsService } from "./services/productsService"; // Импортируем сервис товаров и категорий
+import { categoriesService } from "./services/categoriesService";
+import { productsService } from "./services/productsService";
 import Header from "./components/Header";
 import Sidebar from "./components/Sidebar";
 import ProductCard from "./components/ProductCard";
 import AdminPanel from "./components/adminPanel/AdminPanel";
 import AuthModal from "./components/adminPanel/AuthModal";
-import Footer from "./components/Footer"; // Наш будущий подвал сайта
+import Footer from "./components/Footer";
 import "./App.css";
 
 function App() {
@@ -13,46 +14,37 @@ function App() {
   const [categories, setCategories] = useState([]);
   const [selectedSubCategory, setSelectedSubCategory] = useState(null);
 
-  // Состояния для контроля за ходом запросов к API
+  // Состояние для контроля за ходом запросов к API
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // Состояние пользователя (ленивая инициализация, чтобы не читать диск при каждом рендере)
+  // Состояние пользователя
   const [user, setUser] = useState(
     () => JSON.parse(localStorage.getItem("user")) || null,
   );
   const [showAuthModal, setShowAuthModal] = useState(false);
 
-  // 1. Загрузка категорий с сервера при первом запуске приложения
+  //загрузка категорий и подкатегорий
   useEffect(() => {
-    productsService
-      .getCategories()
-      .then((data) => setCategories(data))
-      .catch((err) => {
-        console.error("Ошибка загрузки категорий:", err.message);
-        setError("Не удалось загрузить меню категорий. Проверьте бэкенд.");
-        setCategories([]); // Затыкаем ошибку пустым массивом
-        setLoading(false); // Снимаем бесконечную загрузку витрины
-      });
-  }, []);
-
-  // 2. Функция загрузки товаров, переписанная под новый сервис
-  // Обернута в useCallback, чтобы ссылка на функцию не менялась и не вызывала бесконечный рендер
-  const fetchProducts = useCallback(() => {
     setLoading(true);
-    setError(null); // Сбрасываем старые ошибки перед новым запросом
+    setError(null);
 
-    productsService
-      .getProducts(selectedSubCategory)
+    categoriesService
+      .getCategories()
       .then((data) => {
-        setProducts(data);
+        setCategories(data);
         setLoading(false);
       })
       .catch((err) => {
-        console.error("Ошибка загрузки товаров:", err.message);
-        setError(err.message || "Ошибка подключения к серверу");
+        console.error("Ошибка загрузки каталога:", err.message);
+        setError("Не удалось загрузить меню каталога. Проверьте бэкенд.");
         setLoading(false);
       });
+  }, []);
+
+  const fetchProducts = useCallback(() => {
+    setLoading(true);
+    setError(null); // Сбрасываем старые ошибки перед новым запросом
   }, [selectedSubCategory]);
 
   // 3. Отслеживаем изменение выбранной подкатегории и перезапускаем загрузку товаров
@@ -75,38 +67,6 @@ function App() {
     setUser(null);
   };
 
-  // Вспомогательная функция, которая рендерит Тело сайта в зависимости от ответа API
-  const renderMainContent = () => {
-    if (loading) {
-      return <p className="status-message">Загрузка...</p>;
-    }
-
-    if (error) {
-      return (
-        <div className="status-message error">
-          <p>❌ Ошибка: {error}</p>
-          <button onClick={fetchProducts} className="retry-btn">
-            Повторить попытку
-          </button>
-        </div>
-      );
-    }
-
-    if (products.length === 0) {
-      return (
-        <p className="status-message">📦 В этой категории пока нет товаров.</p>
-      );
-    }
-
-    return (
-      <div className="product-grid">
-        {products.map((p) => (
-          <ProductCard key={p.id} product={p} />
-        ))}
-      </div>
-    );
-  };
-
   return (
     <div className="app-container">
       {/* ВЕРХНЯЯ ЧАСТЬ: Шапка сайта со входом */}
@@ -114,30 +74,20 @@ function App() {
         user={user}
         onLogout={handleLogout}
         onOpenAuth={() => setShowAuthModal(true)}
+        categories={categories}
+        selectedSub={selectedSubCategory}
+        onSelectSub={setSelectedSubCategory}
       />
 
       {/* ТЕЛО САЙТА: Основная рабочая зона */}
       <div className="main-layout">
-        <Sidebar
-          categories={categories}
-          selectedSub={selectedSubCategory}
-          onSelectSub={setSelectedSubCategory}
-        />
-
         <main className="content">
-          {/* Админ-панель: теперь прокидывать token в пропсы не нужно! 
-              Наш apiClient сам возьмет его из localStorage при отправке запросов */}
           {user?.role === "Admin" && (
             <AdminPanel
               categories={categories}
               onProductAdded={fetchProducts}
             />
           )}
-
-          <h2>Витрина маркетплейса</h2>
-
-          {/* Рендерим динамическую часть тела сайта */}
-          {renderMainContent()}
         </main>
       </div>
 

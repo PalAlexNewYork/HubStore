@@ -1,38 +1,30 @@
-/* ==========================================================================
-   СЕТКА ГЛАВНОЙ СТРАНИЦЫ (LAYOUT GRID)
-   ========================================================================== */
-
-/* Главный контейнер всего приложения */
 .app-container {
   display: flex;
   flex-direction: column;
-  min-height: 100vh; /* Растягивает сайт на всю высоту экрана */
+  min-height: 100vh;
 }
 
-/* Основной слой: Сайдбар + Контентная часть */
 .main-layout {
   display: flex;
-  flex: 1; /* Занимает всё оставшееся пространство между Header и Footer */
+  flex: 1;
   width: 100%;
-  max-width: 1400px; /* Ограничиваем максимальную ширину сайта для больших экранов */
-  margin: 0 auto; /* Центрируем сайт по горизонтали */
+  max-width: 1400px;
+  margin: 0 auto;
   padding: 20px;
-  gap: 20px; /* Отступ между сайдбаром и витриной */
+  gap: 20px;
   box-sizing: border-box;
 }
 
-/* Центральная зона с витриной товаров */
 .content {
-  flex: 1; /* Занимает всю ширину справа от сайдбара */
+  flex: 1;
   display: flex;
   flex-direction: column;
-  background-color: #ffffff; /* Белый фон для рабочей зоны */
+  background-color: #ffffff;
   padding: 20px;
   border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); /* Легкая тень вокруг витрины */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
-/* Заголовок витрины */
 .content h2 {
   margin-bottom: 20px;
   color: #2c3e50;
@@ -41,16 +33,13 @@
   padding-bottom: 10px;
 }
 
-/* Сетка товаров (Product Grid) */
 .product-grid {
   display: grid;
-  /* Автоматически рассчитывает количество колонок. Минимальная ширина карточки 250px */
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 20px; /* Отступы между карточками товаров */
+  gap: 20px;
   width: 100%;
 }
 
-/* Кнопка повторного запроса при ошибке API */
 .retry-btn {
   margin-top: 15px;
   padding: 10px 20px;
@@ -61,7 +50,7 @@
   font-weight: bold;
   cursor: pointer;
   transition: background-color 0.2s;
-  align-self: center; /* Центрируем кнопку */
+  align-self: center;
 }
 
 .retry-btn:hover {
@@ -71,7 +60,7 @@
 /* Адаптивность для мобильных устройств */
 @media (max-width: 768px) {
   .main-layout {
-    flex-direction: column; /* На смартфонах сайдбар встанет НАД витриной */
+    flex-direction: column;
     padding: 10px;
   }
 }
