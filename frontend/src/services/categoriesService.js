@@ -38,11 +38,15 @@ export const categoriesService = {
       body: JSON.stringify(SubCategoryData),
     });
   },
+  getSelectSubCategories: () => {
+    return request("/SubCategories/selectName");
+  },
 };
 
 export const useCategories = () => {
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [selectSubCategories, setSelectSubCategories] = useState([]);
   const loadCategories = async () => {
     try {
       const data = await categoriesService.getCategories();
@@ -54,8 +58,20 @@ export const useCategories = () => {
     }
   };
 
+  const loadSelectSubCategories = async () => {
+    try {
+      const data = await categoriesService.getSelectSubCategories();
+      setSelectSubCategories(data);
+    } catch (error) {
+      console.error("Не удалось загрузить список подкатегорий.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   useEffect(() => {
     loadCategories();
+    loadSelectSubCategories();
   }, []);
 
   const addCategory = async (name) => {
@@ -124,5 +140,6 @@ export const useCategories = () => {
     addCategory,
     addSubCategory,
     updateCategoryName,
+    selectSubCategories,
   };
 };

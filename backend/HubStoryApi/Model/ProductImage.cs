@@ -10,11 +10,10 @@ public class ProductImage
 
     [Required]
     [StringLength(500)]
-    public string ImageUrl { get; set; } = string.Empty; // Путь к картинке (URL или имя файла)
+    public string ImageUrl { get; set; } = string.Empty; 
 
-    public bool IsMain { get; set; } = false; // Флаг: является ли фото главным в карточке товара
+    public bool IsMain { get; set; } = false; 
 
-    // Связь с товаром
     [Required]
     public int ProductId { get; set; }
 

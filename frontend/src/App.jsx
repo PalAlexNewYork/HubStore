@@ -6,14 +6,17 @@ import Sidebar from "./components/Sidebar";
 import ProductCard from "./components/ProductCard";
 import AdminPanel from "./components/adminPanel/AdminPanel";
 import AuthModal from "./components/adminPanel/AuthModal";
+import BodyContainer from "./components/BodyContainer";
+import UserPanel from "./components/UserPanel";
 import Footer from "./components/Footer";
 import "./App.css";
 
 function App() {
-  const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
   const [selectedSubCategory, setSelectedSubCategory] = useState(null);
-
+  //для передачи выбранной категории из шапки в тело сайта.
+  const [selectedCategory, setSelectedCategory] = useState("");
+  const [searchQuery, setSearchQuery] = useState("");
   // Состояние для контроля за ходом запросов к API
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -77,24 +80,30 @@ function App() {
         categories={categories}
         selectedSub={selectedSubCategory}
         onSelectSub={setSelectedSubCategory}
+        searchQuery={searchQuery}
+        setSearchQuery={setSearchQuery}
       />
 
       {/* ТЕЛО САЙТА: Основная рабочая зона */}
       <div className="main-layout">
         <main className="content">
-          {user?.role === "Admin" && (
+          {user?.role === "Admin" ? (
             <AdminPanel
               categories={categories}
               onProductAdded={fetchProducts}
             />
+          ) : user?.role === "User" ? (
+            <UserPanel></UserPanel>
+          ) : (
+            <BodyContainer
+              selectedSubCategory={selectedSubCategory}
+              searchQuery={searchQuery}
+            ></BodyContainer>
           )}
         </main>
       </div>
 
-      {/* НИЖНЯЯ ЧАСТЬ: Подвал сайта */}
       <Footer />
-
-      {/* Модальное окно авторизации */}
       {showAuthModal && (
         <AuthModal
           onClose={() => setShowAuthModal(false)}

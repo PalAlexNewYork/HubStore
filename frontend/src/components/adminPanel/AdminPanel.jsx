@@ -1,9 +1,15 @@
 import { useState } from "react";
-import CategoryManager from "./CategoryManager"; // Проверьте правильность пути к файлу
+import CategoryManager from "./CategoryManager";
+import UserManager from "./UserManager";
+import ProductManager from "./ProductManager";
+import * as usersService from "../../services/usersService";
+import * as productsService from "../../services/productsService";
 import "../css/AdminPanel.css";
 
 export default function AdminPanel({ categories, token, onProductAdded }) {
   const [currentTab, setCurrentTab] = useState("dashboard");
+  const { usersCount } = usersService.useUsersWorks();
+  const { productCount, products } = productsService.useProducts();
 
   // 1. Количество главных категорий
   const mainCategoriesCount = categories?.length || 0;
@@ -19,7 +25,7 @@ export default function AdminPanel({ categories, token, onProductAdded }) {
       title: "Товары",
       slug: "products", // Добавили slug для переключения вкладки
       desc: "Управление каталогом и остатками",
-      count: "124 шт",
+      count: `${productCount} - товаров`,
       icon: "📦",
       badgeClass: "badge-blue",
     },
@@ -46,7 +52,7 @@ export default function AdminPanel({ categories, token, onProductAdded }) {
       title: "Пользователи",
       slug: "users",
       desc: "Управление правами доступа",
-      count: "450 польз.",
+      count: `${usersCount} польз.`,
       icon: "👥",
       badgeClass: "badge-green",
     },
@@ -86,7 +92,7 @@ export default function AdminPanel({ categories, token, onProductAdded }) {
             <div
               key={link.id}
               className="admin-card"
-              onClick={() => setCurrentTab(link.slug)} // Теперь клик сработает благодаря link.slug
+              onClick={() => setCurrentTab(link.slug)}
             >
               <div className="card-header">
                 <span className="card-icon">{link.icon}</span>
@@ -107,20 +113,26 @@ export default function AdminPanel({ categories, token, onProductAdded }) {
 
       {/* 2. Менеджер категорий */}
       {currentTab === "categories" && (
-        <CategoryManager
-          //categories={categories}
-          onBack={() => setCurrentTab("dashboard")}
-        />
+        <CategoryManager onBack={() => setCurrentTab("dashboard")} />
       )}
 
+      {/* 2. Менеджер пользователей */}
+      {currentTab === "users" && <UserManager></UserManager>}
+
+      {/* 2. Менеджер для работы с товарами */}
+      {currentTab === "products" && <ProductManager></ProductManager>}
+
       {/* 3. Заглушка для остальных вкладок */}
-      {currentTab !== "dashboard" && currentTab !== "categories" && (
-        <div class="admin-back-btn">
-          <p style={{ color: "#6b7280", fontWeight: "500" }}>
-            Этот контейнер управления находится в разработке.
-          </p>
-        </div>
-      )}
+      {currentTab !== "dashboard" &&
+        currentTab !== "categories" &&
+        currentTab !== "users" &&
+        currentTab !== "products" && (
+          <div class="admin-back-btn">
+            <p style={{ color: "#6b7280", fontWeight: "500" }}>
+              Этот контейнер управления находится в разработке.
+            </p>
+          </div>
+        )}
     </div>
   );
 }

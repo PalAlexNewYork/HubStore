@@ -1,0 +1,148 @@
+/* Полное перекрытие экрана */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.4); /* Чуть мягче затемнение */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+/* Аккуратная светлая карточка */
+.modal-content {
+  background: #ffffff !important; /* Принудительно белый фон */
+  color: #333333 !important; /* Принудительно темно-серый текст */
+  padding: 30px;
+  border-radius: 12px; /* Более скругленные современные углы */
+  width: 100%;
+  max-width: 440px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15); /* Мягкая тень */
+  animation: modalFadeIn 0.25s ease-out;
+}
+
+/* Красивый контрастный заголовок */
+.modal-content h3 {
+  margin-top: 0;
+  margin-bottom: 25px;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #1a1a1a !important; /* Строго черный цвет для названия товара */
+  border-bottom: 1px solid #eaeaea;
+  padding-bottom: 15px;
+  line-height: 1.4;
+}
+
+/* Оформление группы выбора файла */
+.modal-content .form-group {
+  margin-bottom: 20px;
+}
+
+.modal-content .field-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #666666 !important;
+  margin-bottom: 8px;
+}
+
+/* Кастомный аккуратный инпут выбора файла */
+.modal-content input[type="file"] {
+  width: 100%;
+  padding: 10px;
+  background: #f8f9fa;
+  border: 1px dashed #cccccc;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Чекбокс-группа с хорошей читаемостью текста */
+.modal-content .checkbox-group {
+  margin-top: 20px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #f8f9fa; /* Выделяем зону чекбокса плашкой */
+  padding: 12px;
+  border-radius: 6px;
+}
+
+.modal-content .checkbox-group input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: #511c74; /* Цвет чекбокса под стиль вашей фиолетовой кнопки */
+}
+
+.modal-content .checkbox-group label {
+  cursor: pointer;
+  user-select: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #444444 !important; /* Текст теперь будет четко виден */
+}
+
+/* Панель с кнопками */
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 25px;
+  border-top: 1px solid #eaeaea;
+  padding-top: 20px;
+}
+
+/* Основная фиолетовая кнопка */
+.modal-content .btn-primary {
+  background-color: #511c74 !important; /* Ваш фирменный цвет */
+  color: #ffffff !important;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.modal-content .btn-primary:hover:not(:disabled) {
+  background-color: #41145e !important;
+}
+
+/* Кнопка отмены */
+.modal-content .btn-secondary {
+  background-color: #4a4a4a !important;
+  color: #ffffff !important;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.modal-content .btn-secondary:hover:not(:disabled) {
+  background-color: #383838 !important;
+}
+
+/* Блокировка кнопок при отправке */
+.modal-content button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@keyframes modalFadeIn {
+  from {
+    transform: scale(0.96);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

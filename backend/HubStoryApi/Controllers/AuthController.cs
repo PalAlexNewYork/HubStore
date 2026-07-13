@@ -119,4 +119,10 @@ public class AuthController : ControllerBase
 
         return Ok(usersDto);
     }
+
+    //получить колличество пользователей для картички admin 
+    [HttpGet("usersCount")]
+    [Authorize(Roles = "Admin")]
+    public int GetUsersCount() =>  _context.Users.Count();
+
 }

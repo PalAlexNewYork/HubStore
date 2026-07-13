@@ -8,6 +8,8 @@ export default function Header({
   categories,
   selectedSub,
   onSelectSub,
+  searchQuery,
+  setSearchQuery,
 }) {
   return (
     <header className="header">
@@ -20,7 +22,12 @@ export default function Header({
       />
 
       <div className="search-bar">
-        <input type="text" placeholder="Я ищу..." />
+        <input
+          type="text"
+          placeholder="Я ищу..."
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+        />
         <button>Найти</button>
       </div>
       <div className="auth-zone">

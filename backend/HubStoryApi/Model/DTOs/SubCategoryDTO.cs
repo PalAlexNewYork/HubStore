@@ -8,7 +8,6 @@ namespace HubStoryApi.Model.DTOs
         public string Name { get; set; } = string.Empty;
     }
 
-    // Рядом можно положить класс для ВВОДА параметров (то, о чем мы говорили на прошлом шаге)
     public class SubCategoryCreateModel
     {
         [Required(ErrorMessage = "Название подкатегории обязательно.")]

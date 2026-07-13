@@ -44,6 +44,20 @@ namespace HubStoryApi.Controllers
             return Ok(subCategories);
         }
 
+        [HttpGet("selectName")]
+        public async Task<IActionResult> GetSelectSubCategories() 
+        {
+            var subCategories = await _context.SubCategories.AsNoTracking().
+                Select(s=> new SubCategoryDisplayDto
+                { 
+                Id = s.Id,
+                Name = s.Name,
+                }).ToListAsync();
+            return Ok(subCategories);
+           
+        }
+
+
         [HttpPost]
         [Authorize(Roles ="Admin")]
         public async Task<IActionResult> CreateSubCategory([FromBody] SubCategoryCreateModel subc)
