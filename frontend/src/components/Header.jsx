@@ -1,5 +1,7 @@
 import "./css/Header.css";
 import CategoryCatalog from "./CategoryCatalog";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faBasketShopping } from "@fortawesome/free-solid-svg-icons";
 
 export default function Header({
   user,
@@ -10,7 +12,11 @@ export default function Header({
   onSelectSub,
   searchQuery,
   setSearchQuery,
+  cart = [],
+  onOpenCart,
 }) {
+  const totalItemInCart = cart.reduce((sum, item) => sum + item.quantity, 0);
+
   return (
     <header className="header">
       <div className="logo">HubStore</div>
@@ -30,6 +36,17 @@ export default function Header({
         />
         <button>Найти</button>
       </div>
+
+      <div className="cart-zone">
+        <button className="header-cart-btn" onClick={onOpenCart}>
+          <FontAwesomeIcon icon={faBasketShopping} />
+          <span>Корзина</span>
+          {totalItemInCart > 0 && (
+            <span className="cart-bage">{totalItemInCart}</span>
+          )}
+        </button>
+      </div>
+
       <div className="auth-zone">
         {user ? (
           <div className="user-info">

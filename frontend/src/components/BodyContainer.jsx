@@ -5,7 +5,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBasketShopping } from "@fortawesome/free-solid-svg-icons";
 import "../components/css/BodyContainer.css";
 
-const BodyContainer = ({ selectedSubCategory, searchQuery }) => {
+const BodyContainer = ({ selectedSubCategory, searchQuery, onAddToCart }) => {
   const {
     products,
     productCount,
@@ -45,7 +45,11 @@ const BodyContainer = ({ selectedSubCategory, searchQuery }) => {
               В наличии: {p.stockQuantity} шт.
             </div>
             <div className="product-basket">
-              <button className="prd-btn" disabled={p.stockQuantity <= 0}>
+              <button
+                className="prd-btn"
+                disabled={p.stockQuantity <= 0}
+                onClick={() => onAddToCart(p)}
+              >
                 <FontAwesomeIcon
                   icon={faBasketShopping}
                   style={{ marginRight: `8px` }}

@@ -9,6 +9,7 @@ import AuthModal from "./components/adminPanel/AuthModal";
 import BodyContainer from "./components/BodyContainer";
 import UserPanel from "./components/UserPanel";
 import Footer from "./components/Footer";
+import CartPage from "./components/CartPage";
 import "./App.css";
 
 function App() {
@@ -20,13 +21,15 @@ function App() {
   // Состояние для контроля за ходом запросов к API
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-
+  // Инициализируем корзину (пока просто пустой массив)
+  const [cart, setCart] = useState([]);
   // Состояние пользователя
   const [user, setUser] = useState(
     () => JSON.parse(localStorage.getItem("user")) || null,
   );
   const [showAuthModal, setShowAuthModal] = useState(false);
-
+  // переключатель перехода на страницу заказа
+  const [showCart, setShowCart] = useState(false);
   //загрузка категорий и подкатегорий
   useEffect(() => {
     setLoading(true);
@@ -55,7 +58,6 @@ function App() {
     fetchProducts();
   }, [fetchProducts]);
 
-  // Действия при успешном входе
   const handleAuthSuccess = (userData, tokenData) => {
     localStorage.setItem("token", tokenData);
     localStorage.setItem("user", JSON.stringify(userData));
@@ -63,11 +65,39 @@ function App() {
     setShowAuthModal(false);
   };
 
-  // Выход из системы
   const handleLogout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
     setUser(null);
+  };
+
+  const handleAddToCart = (product) => {
+    if (!user) {
+      alert("Для добавления товара в корзину необходимо войти в аккаунт.");
+      setShowAuthModal(true);
+      return;
+    }
+    setCart((prevCart) => {
+      const existingItem = prevCart.find((item) => item.id === product.id);
+
+      if (existingItem) {
+        if (existingItem.quantity >= product.stockQuantity) {
+          alert(
+            `Извините, на складе доступно всего ${product.stockQuantity} шт.`,
+          );
+          return prevCart;
+        }
+
+        return prevCart.map((item) =>
+          item.id === product.id
+            ? { ...item, quantity: item.quantity + 1 }
+            : item,
+        );
+      }
+      return [...prevCart, { ...product, quantity: 1 }];
+    });
+
+    alert(`Товар "${product.name}" успешно добавлен в корзину!`);
   };
 
   return (
@@ -82,6 +112,8 @@ function App() {
         onSelectSub={setSelectedSubCategory}
         searchQuery={searchQuery}
         setSearchQuery={setSearchQuery}
+        cart={cart}
+        onOpenCart={() => setShowCart(true)}
       />
 
       {/* ТЕЛО САЙТА: Основная рабочая зона */}
@@ -92,12 +124,20 @@ function App() {
               categories={categories}
               onProductAdded={fetchProducts}
             />
+          ) : showCart ? (
+            <CartPage
+              cart={cart}
+              setCart={setCart}
+              onClose={() => setShowCart(false)}
+              user={user}
+            />
           ) : user?.role === "User" ? (
             <UserPanel></UserPanel>
           ) : (
             <BodyContainer
               selectedSubCategory={selectedSubCategory}
               searchQuery={searchQuery}
+              onAddToCart={handleAddToCart}
             ></BodyContainer>
           )}
         </main>
